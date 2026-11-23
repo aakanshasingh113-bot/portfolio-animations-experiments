@@ -131,3 +131,14 @@ This runs type checking, linting, the tests (`tests/`) and a production build. R
 - The working brief is updated by fixed rules, not rewritten by AI, so answers are added as "question — answer" lines for you to tidy.
 - No accounts, file uploads, sharing or integrations.
 - Accessibility was checked by keyboard and automated browser runs, not with a screen reader or a formal WCAG audit.
+
+---
+
+# PULL TYPE
+
+A kinetic typography studio at **/pull-type** (`npm run dev`, then open <http://localhost:3000/pull-type>). Type a word, grab a letter, pull it, and the neighbouring letters respond like elastic type. You can hold a pose, undo it, pick a palette and export a 1080 × 1350 PNG.
+
+- Model (layout, deformation, limits, neighbour response): `src/lib/pull-type/model.ts`
+- Shared preview and export drawing: `src/lib/pull-type/render.ts`
+- Pointer, spring and rAF engine: `src/components/pull-type/engine.ts`
+- Display face: Geist Black (SIL OFL), bundled at `public/pull-type/` with its licence.

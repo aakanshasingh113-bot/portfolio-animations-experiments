@@ -1,0 +1,435 @@
+/* PULL TYPE — editorial workspace. The interface stays stable across palettes;
+   palettes only colour the artwork. */
+
+.pt-page {
+  --paper: #ebe5d8;
+  --sheet: #f6f2ea;
+  --ink: #191816;
+  --muted: #5c574e; /* 6.4:1 on --paper */
+  --rule: rgba(25, 24, 22, 0.16);
+  --rule-strong: rgba(25, 24, 22, 0.55);
+  --focus: #233ccb;
+  --danger: #a1281f;
+  min-height: 100dvh;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-geist-sans), "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+.pt-studio {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "mast" "write" "compose" "stage" "export" "status";
+  gap: 0;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 16px 32px;
+}
+
+/* ---------------------------------------------------------------- masthead */
+
+.pt-masthead {
+  grid-area: mast;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 14px 0 12px;
+  border-bottom: 1px solid var(--ink);
+}
+
+.pt-title {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
+.pt-kicker {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+/* ------------------------------------------------------------------ groups */
+
+.pt-group {
+  padding: 14px 0 16px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.pt-write { grid-area: write; }
+.pt-compose { grid-area: compose; }
+.pt-export { grid-area: export; border-bottom: 0; }
+
+.pt-groupLabel {
+  margin: 0 0 10px;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.pt-label {
+  font-weight: 600;
+  font-size: 0.875rem;
+  padding: 0;
+}
+
+.pt-fieldRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 6px;
+}
+
+.pt-counter {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.pt-counter[data-over] { color: var(--danger); font-weight: 600; }
+
+.pt-input {
+  width: 100%;
+  height: 46px;
+  padding: 0 12px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 2px;
+  background: var(--sheet);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition: border-color 120ms, box-shadow 120ms;
+}
+
+.pt-input:hover { border-color: var(--ink); }
+
+.pt-input:focus-visible {
+  outline: none;
+  border-color: var(--ink);
+  box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--focus);
+}
+
+.pt-input[aria-invalid] { border-color: var(--danger); }
+
+.pt-hint {
+  margin: 6px 0 0;
+  font-size: 0.8125rem;
+  color: var(--muted);
+  min-height: 1.4em;
+}
+
+.pt-hint[data-error] { color: var(--danger); font-weight: 500; }
+
+/* ----------------------------------------------------------------- actions */
+
+.pt-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.pt-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: background-color 120ms, border-color 120ms, color 120ms, transform 80ms;
+}
+
+.pt-button:hover:not(:disabled) { border-color: var(--ink); background: var(--sheet); }
+.pt-button:active:not(:disabled) { transform: translateY(1px); background: #e2dccd; }
+
+.pt-button:focus-visible,
+.pt-switch input:focus-visible + .pt-track,
+.pt-swatch input:focus-visible + .pt-chip {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.pt-button:disabled {
+  cursor: not-allowed;
+  color: rgba(25, 24, 22, 0.4);
+  border-color: var(--rule);
+}
+
+.pt-primary {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--sheet);
+}
+
+.pt-primary:hover:not(:disabled) { background: #000; color: #fff; border-color: #000; }
+.pt-primary:active:not(:disabled) { background: #333; }
+.pt-primary:disabled { background: transparent; }
+
+/* Hold pose switch */
+
+.pt-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 40px;
+  padding: 0 14px 0 10px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 2px;
+  font-weight: 600;
+  font-size: 0.875rem;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 120ms, border-color 120ms;
+}
+
+.pt-switch:hover { border-color: var(--ink); background: var(--sheet); }
+
+.pt-switch input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.pt-track {
+  position: relative;
+  width: 30px;
+  height: 18px;
+  border: 1.5px solid var(--ink);
+  border-radius: 9px;
+  transition: background-color 140ms;
+}
+
+.pt-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--ink);
+  transition: transform 160ms cubic-bezier(0.3, 1.4, 0.5, 1), background-color 140ms;
+}
+
+.pt-switch input:checked + .pt-track { background: var(--ink); }
+.pt-switch input:checked + .pt-track .pt-thumb { transform: translateX(12px); background: var(--sheet); }
+
+/* ------------------------------------------------------------------- stage */
+
+.pt-stage {
+  grid-area: stage;
+  padding: 12px 0 14px;
+  min-width: 0;
+}
+
+.pt-stageBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin: 0 auto 8px;
+  width: var(--poster-w);
+}
+
+.pt-instruction {
+  margin: 0;
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+.pt-mode {
+  margin: 0;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.pt-stage { --poster-w: 100%; }
+
+.pt-frame {
+  position: relative;
+  width: var(--poster-w);
+  margin: 0 auto;
+  aspect-ratio: 4 / 5;
+  outline: 1px solid rgba(25, 24, 22, 0.22);
+  outline-offset: 0;
+  box-shadow: 0 1px 0 rgba(25, 24, 22, 0.08), 0 18px 40px -28px rgba(25, 24, 22, 0.45);
+}
+
+.pt-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  /* Only the artwork captures touch; the page around it still scrolls. */
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.pt-empty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+/* Accessible glyph controls: invisible, focus shows on the canvas. */
+.pt-glyphEditor {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.pt-glyphEditor:focus-within {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.pt-glyphButton {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  border: 0;
+  white-space: nowrap;
+}
+
+/* ----------------------------------------------------------------- export */
+
+.pt-palettes {
+  margin: 0 0 14px;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.pt-palettes legend { margin-bottom: 8px; }
+
+.pt-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pt-swatch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px 4px 4px;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 120ms, background-color 120ms;
+}
+
+.pt-swatch:hover { border-color: var(--rule-strong); background: var(--sheet); }
+
+.pt-swatch:has(input:checked) {
+  border-color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--ink);
+  font-weight: 700;
+}
+
+.pt-swatch input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.pt-chip {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 1px;
+  box-shadow: inset 0 0 0 1px rgba(25, 24, 22, 0.18);
+  font-weight: 900;
+  font-size: 0.8125rem;
+  letter-spacing: -0.02em;
+}
+
+.pt-exportRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.pt-spec {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.pt-status {
+  grid-area: status;
+  margin: 4px 0 0;
+  min-height: 1.4em;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+/* ---------------------------------------------------------------- desktop */
+
+@media (min-width: 900px) {
+  .pt-studio {
+    grid-template-columns: minmax(300px, 340px) minmax(0, 1fr);
+    grid-template-rows: auto auto auto auto 1fr;
+    grid-template-areas:
+      "mast mast"
+      "write stage"
+      "compose stage"
+      "export stage"
+      "status stage";
+    column-gap: 40px;
+    padding: 0 32px 32px;
+  }
+
+  .pt-masthead { padding: 20px 0 14px; }
+  .pt-title { font-size: 1.1875rem; }
+  .pt-group { padding: 20px 0 22px; }
+
+  .pt-stage {
+    padding-top: 20px;
+    /* Fit the full 4:5 poster inside the viewport. */
+    --poster-w: min(100%, calc((100dvh - 128px) * 0.8));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pt-button, .pt-switch, .pt-thumb, .pt-track, .pt-swatch, .pt-input { transition: none; }
+}
