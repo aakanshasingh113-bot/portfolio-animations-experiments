@@ -8,6 +8,7 @@ import {
   clonePoses,
   hitTest,
   isNeutral,
+  neighbourWeights,
   neutralPoses,
   POSTER_H,
   POSTER_W,
@@ -408,6 +409,23 @@ export class Studio {
     if (!resting) this.raf = requestAnimationFrame(this.frame);
     this.emit();
   };
+
+  /** A playful nudge: bounce one letter (and a little of its neighbours) on its spring. */
+  tease(i?: number) {
+    if (!this.layout || this.gesture || this.reduced) return;
+    const editable = this.layout.glyphs.filter((g) => g.editable).map((g) => g.index);
+    if (!editable.length) return;
+    const at = i ?? editable[Math.min(1, editable.length - 1)];
+    const kick = -this.layout.fontSize * 4.5; // an upward hop
+    const weights = neighbourWeights(this.layout, at);
+    weights.forEach((w, k) => {
+      if (!w) return;
+      this.vel[k].dy += kick * w;
+      this.vel[k].dx -= kick * w * 0.25;
+      this.springs[k] = k === at ? RELEASE_ACTIVE : RELEASE_NEIGHBOUR;
+    });
+    this.kick();
+  }
 
   get animating() {
     return this.raf !== 0;

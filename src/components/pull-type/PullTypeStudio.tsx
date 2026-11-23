@@ -80,9 +80,16 @@ export function PullTypeStudio() {
     canvas.addEventListener("lostpointercapture", cancel);
     window.addEventListener("blur", cancel);
 
-    studio.setText(INITIAL_TEXT).then(() => setReady(true));
+    let teaseTimer = 0;
+    studio.setText(INITIAL_TEXT).then(() => {
+      setReady(true);
+      // Invite the first pull with a small bounce on the U.
+      teaseTimer = window.setTimeout(() => studio.tease(), 700);
+    });
+    canvas.addEventListener("pointerdown", () => clearTimeout(teaseTimer), { once: true });
 
     return () => {
+      clearTimeout(teaseTimer);
       ro.disconnect();
       mq.removeEventListener("change", onMotion);
       canvas.removeEventListener("pointerdown", down);
@@ -220,8 +227,12 @@ export function PullTypeStudio() {
     <div className="pt-page" data-palette={palette.id}>
       <main className="pt-studio">
         <header className="pt-masthead">
-          <h1 className="pt-title">PULL TYPE</h1>
-          <p className="pt-kicker">Kinetic type studio — one word, pulled by hand.</p>
+          <h1 className="pt-title" aria-label="PULL TYPE">
+            {Array.from("PULL TYPE").map((c, i) => (
+              <span key={i} aria-hidden="true" style={{ "--i": i } as React.CSSProperties}>{c === " " ? "\u00a0" : c}</span>
+            ))}
+          </h1>
+          <p className="pt-kicker">Grab a letter. Pull. Let go. Repeat.</p>
         </header>
 
         <section className={`pt-group pt-write`} aria-labelledby="pt-write">
@@ -271,7 +282,7 @@ export function PullTypeStudio() {
           </div>
         </section>
 
-        <section className="pt-stage" aria-label="Poster">
+        <section className="pt-stage" aria-label="Poster" data-hold={hold || undefined}>
           <div className="pt-stageBar">
             <p className="pt-instruction" aria-hidden={editorFocus ? undefined : true}>{instruction}</p>
             <p className="pt-mode">{hold ? "Holding pose" : "Live spring-back"}</p>
